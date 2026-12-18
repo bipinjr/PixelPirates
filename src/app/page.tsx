@@ -5,6 +5,7 @@ import { LivePhone } from "@/components/LivePhone";
 import { WordReveal } from "@/components/WordReveal";
 import { Dissection } from "@/components/Dissection";
 import { Ticker } from "@/components/Ticker";
+import { LinkJourney } from "@/components/LinkJourney";
 import { Checklist, Quiz } from "@/components/Educator";
 import { LogoMark } from "@/components/Logo";
 import { NumberTicker } from "@/components/magicui/number-ticker";
@@ -117,6 +118,8 @@ export default function Home() {
       </section>
 
       <Ticker />
+
+      <LinkJourney />
 
       {/* Numbers */}
       <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6">

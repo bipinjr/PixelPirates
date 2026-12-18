@@ -18,8 +18,8 @@ public final class LinkGuard {
         Reason(String label, int weight) { this.label = label; this.weight = weight; }
     }
 
-    private static final List<String> SHORTENERS = Arrays.asList("bit.ly", "tinyurl.com", "t.co", "goo.gl", "cutt.ly", "is.gd", "rb.gy", "shorturl.at", "tiny.cc", "ow.ly", "rebrand.ly", "t.ly", "s.id", "v.gd");
-    private static final List<String> RISKY_TLDS = Arrays.asList("xyz", "top", "click", "live", "icu", "buzz", "shop", "online", "site", "rest", "monster", "cyou", "cfd", "sbs", "lol", "work", "support", "vip");
+    private static final List<String> SHORTENERS = Arrays.asList("bit.ly", "tinyurl.com", "t.co", "goo.gl", "cutt.ly", "is.gd", "rb.gy", "shorturl.at", "tiny.cc", "ow.ly", "rebrand.ly", "t.ly", "s.id", "v.gd", "shorturl.asia", "bitly.ws", "tny.im", "short.gy", "lnkd.in", "surl.li", "t2m.io", "clck.ru", "u.to", "qr.ae", "bit.do", "inshorturl.com");
+    private static final List<String> RISKY_TLDS = Arrays.asList("xyz", "top", "click", "live", "icu", "buzz", "shop", "online", "site", "rest", "monster", "cyou", "cfd", "sbs", "lol", "work", "support", "vip", "info", "club", "fun", "space", "website", "pw", "tk", "ml", "ga", "cf", "gq", "win", "bid", "loan", "date", "men", "review", "country", "stream", "download", "racing", "party", "trade", "quest", "bond", "beauty", "hair", "skin", "autos", "mom", "zip", "mov", "run", "today", "link");
     private static final Map<String, String[]> BRANDS = new LinkedHashMap<>();
     static {
         BRANDS.put("sbi", new String[]{"sbi.co.in", "onlinesbi.sbi", "sbi.bank.in"});
@@ -38,6 +38,19 @@ public final class LinkGuard {
         BRANDS.put("paypal", new String[]{"paypal.com"});
         BRANDS.put("netflix", new String[]{"netflix.com"});
         BRANDS.put("whatsapp", new String[]{"whatsapp.com", "whatsapp.net"});
+        BRANDS.put("pnb", new String[]{"pnbindia.in", "pnb.bank.in"});
+        BRANDS.put("canara", new String[]{"canarabank.com", "canarabank.in"});
+        BRANDS.put("irctc", new String[]{"irctc.co.in"});
+        BRANDS.put("epfo", new String[]{"epfindia.gov.in"});
+        BRANDS.put("airtel", new String[]{"airtel.in", "airtel.com"});
+        BRANDS.put("instagram", new String[]{"instagram.com", "cdninstagram.com"});
+        BRANDS.put("facebook", new String[]{"facebook.com", "fbcdn.net", "fb.com"});
+        BRANDS.put("telegram", new String[]{"telegram.org", "t.me"});
+        BRANDS.put("swiggy", new String[]{"swiggy.com"});
+        BRANDS.put("zomato", new String[]{"zomato.com"});
+        BRANDS.put("myntra", new String[]{"myntra.com"});
+        BRANDS.put("bhim", new String[]{"bhimupi.org.in"});
+        BRANDS.put("npci", new String[]{"npci.org.in"});
         BRANDS.put("google", new String[]{"google.com", "google.co.in", "googleusercontent.com", "googleapis.com", "gstatic.com"});
         BRANDS.put("microsoft", new String[]{"microsoft.com", "live.com", "office.com", "microsoftonline.com"});
         BRANDS.put("apple", new String[]{"apple.com", "icloud.com"});
@@ -45,8 +58,8 @@ public final class LinkGuard {
     private static final Pattern LOCAL = Pattern.compile("^(localhost|127\\..*|10\\..*|192\\.168\\..*|172\\.(1[6-9]|2\\d|3[01])\\..*|.*\\.local)$");
     private static final Pattern IP = Pattern.compile("^\\d{1,3}(\\.\\d{1,3}){3}$");
     private static final Pattern LOGIN_PATH = Pattern.compile("(log-?in|sign-?in|verify|kyc|otp|password|account|wallet|bank)", Pattern.CASE_INSENSITIVE);
-    private static final Pattern LOOKALIKE = Pattern.compile("(sb1|amaz0n|amazom|paytrn|paypa1|g00gle|micros0ft|app1e|faceb00k|netf1ix|whatsap\\b|flipkrt)");
-    private static final Pattern SPOOFED = Pattern.compile("(-kyc|kyc-|secure-?login|verify-?account|update-?kyc|account-?verify|login-?verify)");
+    private static final Pattern LOOKALIKE = Pattern.compile("(sb1|amaz0n|amazom|paytrn|paypa1|g00gle|micros0ft|app1e|faceb00k|netf1ix|whatsap\\b|flipkrt|hdfcc|1cici|icicl|axls|kotek|phonep3|paytmm|amazn|arnazon|flipcart|fl1pkart|irctcc|lndiapost|indiap0st|uidal|incometaks|g00gle|gooogle|whatsaap|lnstagram|instagrarn|faceboook|telegrarn|rnicrosoft|paypai)");
+    private static final Pattern SPOOFED = Pattern.compile("(-kyc|kyc-|secure-?login|verify-?account|update-?kyc|account-?verify|login-?verify|kyc-?update|pan-?update|aadhaa?r-?update|refund-|-refund|reward-|-reward|rewards-?point|cashback-|-cashback|lottery|lucky-?draw|kbc-|winner-|free-?recharge|free-?gift|prize-|-prize|pm-?yojana|yojana-|subsidy-|electricity-?bill|bill-?update|power-?cut|customs-|-customs|parcel-?hold|track-?parcel|courier-?update|job-?offer|work-?from-?home|task-?job|part-?time-?job|crypto-?double|invest-?double|loan-?approved|instant-?loan|blocked-?account|account-?blocked|unblock-|secure-?update|verify-?now|claim-?now|-claim|claim-)");
 
     private LinkGuard() {}
 
@@ -68,7 +81,7 @@ public final class LinkGuard {
         if (risky) out.add(new Reason("Throwaway domain (." + tld + ")", 12));
         if ((rawIp || risky) && LOGIN_PATH.matcher(pathQuery).find()) out.add(new Reason("Asks you to log in or verify on an untrusted address", 12));
         if (LOOKALIKE.matcher(host).find()) out.add(new Reason("Fake look-alike of a well-known brand name", 30));
-        else if (SPOOFED.matcher(host).find()) out.add(new Reason("Lookalike / spoofed domain", 22));
+        else if (SPOOFED.matcher(host).find()) out.add(new Reason("Lookalike or scam-bait domain", 30));
         if (host.contains("xn--")) out.add(new Reason("Disguised characters in the address (punycode)", 18));
         for (Map.Entry<String, String[]> b : BRANDS.entrySet()) {
             if (!host.contains(b.getKey())) continue;

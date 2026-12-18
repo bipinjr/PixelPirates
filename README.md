@@ -1,6 +1,6 @@
 # PixelScam
 
-Checks any suspicious message, voice note, screenshot or QR code, says whether it is a scam, and explains every trick in the reader's own language. One check service sits behind the web app, the browser extension, a Telegram bot and a WhatsApp bot.
+Checks any suspicious message, screenshot or QR code, says whether it is a scam, and explains every trick in the reader's own language. One check service sits behind the web app, the browser extension, a Telegram bot and a WhatsApp bot.
 
 ## Run
 

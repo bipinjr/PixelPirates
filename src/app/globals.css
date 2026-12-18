@@ -277,3 +277,13 @@ h1, h2, h1 em, h2 em, h3 em { background: linear-gradient(90deg, var(--color-pri
   @keyframes px-glitch-a { 0%, 100% { opacity: 0; transform: none; } 20%, 70% { opacity: .85; transform: translate(-.6px, .3px); } 45% { opacity: .85; transform: translate(.5px, -.3px); } }
   @keyframes px-glitch-b { 0%, 100% { opacity: 0; transform: none; } 20%, 70% { opacity: .85; transform: translate(.6px, -.3px); } 45% { opacity: .85; transform: translate(-.5px, .3px); } }
 }
+
+/* Floating flag chips around the hero phone (LivePhone): positioned by CHIP_POS */
+.chip {
+  position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: .45rem;
+  padding: .45rem .8rem; border-radius: 999px; font-size: .82rem; font-weight: 600; white-space: nowrap;
+  color: #FECACA; background: rgb(10 31 43 / .88); border: 1px solid rgb(239 68 68 / .5);
+  box-shadow: 0 0 24px -6px rgb(239 68 68 / .6); backdrop-filter: blur(8px); pointer-events: auto;
+}
+.chip .dot { width: .45rem; height: .45rem; border-radius: 50%; background: var(--color-danger); box-shadow: 0 0 10px var(--color-danger); }
+@media (max-width: 639px) { .chip { display: none !important; } }
